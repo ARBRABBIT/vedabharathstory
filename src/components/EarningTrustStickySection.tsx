@@ -1,12 +1,7 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
-
-gsap.registerPlugin(useGSAP, ScrollTrigger);
 
 type TrustSlide = {
   id: string;
@@ -61,28 +56,58 @@ const SLIDES: TrustSlide[] = [
 
 export function EarningTrustStickySection() {
   const trackRef = useRef<HTMLElement>(null);
+  const imageRefs = useRef<(HTMLDivElement | null)[]>([]);
   const [activeIndex, setActiveIndex] = useState(0);
 
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
+  useEffect(() => {
+    let rafId = 0;
 
-      mm.add("(min-width: 1024px)", () => {
-        ScrollTrigger.create({
-          trigger: trackRef.current,
-          start: "top 74px",
-          end: "bottom bottom",
-          scrub: true,
-          onUpdate: (self) => {
-            const p = self.progress;
-            const next = p < 0.34 ? 0 : p < 0.67 ? 1 : 2;
-            setActiveIndex((prev) => (prev === next ? prev : next));
-          },
-        });
-      });
-    },
-    { scope: trackRef }
-  );
+    const updateFromScroll = () => {
+      rafId = 0;
+      const el = trackRef.current;
+      if (!el || window.innerWidth < 1024) return;
+
+      const stickyTop = 74;
+      const rect = el.getBoundingClientRect();
+      const scrollable = Math.max(
+        1,
+        el.offsetHeight - (window.innerHeight - stickyTop)
+      );
+      const scrolled = Math.min(scrollable, Math.max(0, stickyTop - rect.top));
+      const p = scrolled / scrollable;
+
+      // Slide 0 stays fixed at bottom layer; Slide 1 rises 0->0.5; Slide 2 rises 0.5->1
+      const s1 = Math.min(1, Math.max(0, p / 0.5));
+      const s2 = Math.min(1, Math.max(0, (p - 0.5) / 0.5));
+
+      const img0 = imageRefs.current[0];
+      const img1 = imageRefs.current[1];
+      const img2 = imageRefs.current[2];
+
+      if (img0) img0.style.transform = "translate3d(0, 0%, 0)";
+      if (img1) img1.style.transform = `translate3d(0, ${(1 - s1) * 100}%, 0)`;
+      if (img2) img2.style.transform = `translate3d(0, ${(1 - s2) * 100}%, 0)`;
+
+      const next = p < 0.25 ? 0 : p < 0.75 ? 1 : 2;
+      setActiveIndex((prev) => (prev === next ? prev : next));
+    };
+
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateFromScroll);
+      }
+    };
+
+    updateFromScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
 
   function jumpToSlide(index: number) {
     setActiveIndex(index);
@@ -179,34 +204,31 @@ export function EarningTrustStickySection() {
           </div>
         </div>
 
-        {/* Right: Sticky Full-Bleed Vertically Sliding Images */}
+        {/* Right: Scroll-Scrubbed Stacked Images Rising From Bottom to Top */}
         <div className="relative h-full w-full overflow-hidden bg-[#DCE3DA]">
-          {SLIDES.map((slide, idx) => {
-            const isActive = idx === activeIndex;
-            const isBefore = idx < activeIndex;
-            return (
-              <div
-                key={slide.id}
-                aria-hidden={!isActive}
-                className={`absolute inset-0 transition-all duration-700 ease-out motion-reduce:transition-none ${
-                  isActive
-                    ? "translate-y-0 scale-100 opacity-100"
-                    : isBefore
-                      ? "pointer-events-none -translate-y-12 scale-[1.02] opacity-0"
-                      : "pointer-events-none translate-y-12 scale-[1.02] opacity-0"
-                }`}
-              >
-                <Image
-                  src={slide.image}
-                  alt={slide.imageAlt}
-                  fill
-                  unoptimized={slide.isSvg}
-                  sizes="50vw"
-                  className={`object-cover ${slide.objectPosition ?? "object-center"}`}
-                />
-              </div>
-            );
-          })}
+          {SLIDES.map((slide, idx) => (
+            <div
+              key={slide.id}
+              ref={(el) => {
+                imageRefs.current[idx] = el;
+              }}
+              style={{
+                zIndex: idx + 1,
+                transform:
+                  idx === 0 ? "translate3d(0, 0%, 0)" : "translate3d(0, 100%, 0)",
+              }}
+              className="absolute inset-0 will-change-transform"
+            >
+              <Image
+                src={slide.image}
+                alt={slide.imageAlt}
+                fill
+                unoptimized={slide.isSvg}
+                sizes="50vw"
+                className={`object-cover ${slide.objectPosition ?? "object-center"}`}
+              />
+            </div>
+          ))}
         </div>
       </div>
 

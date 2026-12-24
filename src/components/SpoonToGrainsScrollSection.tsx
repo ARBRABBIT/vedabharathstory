@@ -3,7 +3,6 @@
 import { useRef } from "react";
 import Image from "next/image";
 import gsap from "gsap";
-import { getSmoothScroll } from "./SmoothScroll";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 
@@ -59,21 +58,20 @@ export function SpoonToGrainsScrollSection() {
         }, 0.22)
         .to({}, { duration: 0.18 });
 
-      let follow: gsap.core.Tween | undefined;
       ScrollTrigger.create({
-        trigger: stage, start: "top bottom-=2", end: "bottom top",
+        trigger: stage,
+        start: "top 62%",
+        end: "bottom top",
         onEnter: () => {
           fall.invalidate().restart();
-          if (stage.getBoundingClientRect().top > 77) {
-            follow = gsap.delayedCall(0.16, () => {
-              getSmoothScroll()?.scrollTo(stage, { duration: 1.85, easing: gsap.parseEase("power1.inOut") });
-            });
-          }
         },
-        onLeaveBack: () => { follow?.kill(); fall.pause(0); },
+        onLeaveBack: () => {
+          fall.pause(0);
+        },
       });
-      if (stage.getBoundingClientRect().top <= 77) fall.progress(1);
-      return () => { follow?.kill(); };
+      if (stage.getBoundingClientRect().top <= window.innerHeight * 0.62) {
+        fall.progress(1);
+      }
     });
     return () => media.revert();
   }, { scope: sequence });
