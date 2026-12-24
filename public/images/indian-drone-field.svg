@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 1000" width="800" height="1000" role="img" aria-label="Aerial drone view illustration of Indian rice paddy fields">
+  <defs>
+    <!-- Soft morning sunlight wash -->
+    <radialGradient id="sunWash" cx="22%" cy="16%" r="78%">
+      <stop offset="0%" stop-color="#FFF2CC" stop-opacity="0.34" />
+      <stop offset="50%" stop-color="#F7E3A8" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#082418" stop-opacity="0.16" />
+    </radialGradient>
+
+    <!-- Plot gradients -->
+    <linearGradient id="paddyA" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6B9446" />
+      <stop offset="100%" stop-color="#4A7332" />
+    </linearGradient>
+    <linearGradient id="paddyB" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#537E3A" />
+      <stop offset="100%" stop-color="#7EA54E" />
+    </linearGradient>
+    <linearGradient id="paddyC" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8EB057" />
+      <stop offset="100%" stop-color="#658B3F" />
+    </linearGradient>
+    <linearGradient id="paddyD" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3F6B35" />
+      <stop offset="100%" stop-color="#2D532B" />
+    </linearGradient>
+    <linearGradient id="paddyGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#B9B85B" />
+      <stop offset="100%" stop-color="#879440" />
+    </linearGradient>
+    <linearGradient id="canalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#5C8F82" />
+      <stop offset="50%" stop-color="#437369" />
+      <stop offset="100%" stop-color="#2F5952" />
+    </linearGradient>
+
+    <!-- Row patterns for realism -->
+    <pattern id="rowsDiag1" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)">
+      <line x1="0" y1="0" x2="0" y2="14" stroke="#1E3A1C" stroke-opacity="0.16" stroke-width="2.2" />
+      <line x1="7" y1="0" x2="7" y2="14" stroke="#D8E89A" stroke-opacity="0.16" stroke-width="1.4" />
+    </pattern>
+    <pattern id="rowsDiag2" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(76)">
+      <line x1="0" y1="0" x2="0" y2="12" stroke="#173018" stroke-opacity="0.18" stroke-width="2" />
+      <line x1="6" y1="0" x2="6" y2="12" stroke="#E5F0A8" stroke-opacity="0.14" stroke-width="1.3" />
+    </pattern>
+    <pattern id="rowsHoriz" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(-4)">
+      <line x1="0" y1="0" x2="10" y2="0" stroke="#1B3618" stroke-opacity="0.15" stroke-width="1.8" />
+    </pattern>
+
+    <!-- Coconut palm cluster -->
+    <g id="palm">
+      <circle cx="8" cy="10" r="30" fill="#102414" opacity="0.28" />
+      <g fill="#2B592B" stroke="#1B3D1D" stroke-width="0.8">
+        <path d="M0 0 C-10 -22 -28 -30 -36 -26 C-26 -14 -14 -6 0 0Z" />
+        <path d="M0 0 C4 -26 22 -36 32 -32 C22 -18 12 -8 0 0Z" />
+        <path d="M0 0 C26 -8 38 6 38 16 C22 10 10 6 0 0Z" />
+        <path d="M0 0 C20 20 14 36 4 40 C2 24 0 12 0 0Z" />
+        <path d="M0 0 C-12 24 -30 30 -38 22 C-24 12 -12 6 0 0Z" />
+        <path d="M0 0 C-28 4 -40 -10 -36 -20 C-22 -12 -10 -6 0 0Z" />
+      </g>
+      <g fill="#4F8A3A">
+        <path d="M0 0 C-4 -18 -14 -32 -12 -38 C-4 -26 2 -12 0 0Z" />
+        <path d="M0 0 C18 -10 34 -12 40 -4 C26 -2 12 2 0 0Z" />
+        <path d="M0 0 C10 18 22 28 18 36 C8 24 2 12 0 0Z" />
+        <path d="M0 0 C-20 12 -30 4 -34 -6 C-20 -2 -10 0 0 0Z" />
+      </g>
+      <circle cx="0" cy="0" r="4.5" fill="#7D5E2A" />
+      <circle cx="-2" cy="1.5" r="2.2" fill="#9A7838" />
+    </g>
+  </defs>
+
+  <!-- Base earthen bund ground -->
+  <rect width="800" height="1000" fill="#BFA97E" />
+
+  <!-- Row 1 plots -->
+  <polygon points="0,0 280,0 250,210 0,245" fill="url(#paddyA)" />
+  <polygon points="0,0 280,0 250,210 0,245" fill="url(#rowsDiag1)" />
+
+  <polygon points="292,0 590,0 545,175 262,208" fill="url(#paddyC)" />
+  <polygon points="292,0 590,0 545,175 262,208" fill="url(#rowsDiag2)" />
+
+  <polygon points="602,0 800,0 800,152 558,174" fill="url(#paddyGold)" />
+  <polygon points="602,0 800,0 800,152 558,174" fill="url(#rowsHoriz)" />
+
+  <!-- Row 2 plots -->
+  <polygon points="0,257 248,222 214,470 0,502" fill="url(#paddyD)" />
+  <polygon points="0,257 248,222 214,470 0,502" fill="url(#rowsDiag2)" />
+
+  <polygon points="260,220 542,188 504,424 226,466" fill="url(#paddyB)" />
+  <polygon points="260,220 542,188 504,424 226,466" fill="url(#rowsDiag1)" />
+
+  <polygon points="555,186 800,164 800,384 516,422" fill="url(#paddyA)" />
+  <polygon points="555,186 800,164 800,384 516,422" fill="url(#rowsHoriz)" />
+
+  <!-- Row 3 plots -->
+  <polygon points="0,514 212,482 178,742 0,776" fill="url(#paddyC)" />
+  <polygon points="0,514 212,482 178,742 0,776" fill="url(#rowsDiag1)" />
+
+  <polygon points="224,478 500,438 456,698 190,740" fill="url(#paddyGold)" />
+  <polygon points="224,478 500,438 456,698 190,740" fill="url(#rowsDiag2)" />
+
+  <polygon points="514,436 800,398 800,668 470,696" fill="url(#paddyD)" />
+  <polygon points="514,436 800,398 800,668 470,696" fill="url(#rowsDiag1)" />
+
+  <!-- Row 4 plots -->
+  <polygon points="0,788 176,754 148,1000 0,1000" fill="url(#paddyB)" />
+  <polygon points="0,788 176,754 148,1000 0,1000" fill="url(#rowsHoriz)" />
+
+  <polygon points="188,752 454,710 420,1000 160,1000" fill="url(#paddyA)" />
+  <polygon points="188,752 454,710 420,1000 160,1000" fill="url(#rowsDiag1)" />
+
+  <polygon points="468,708 800,680 800,1000 434,1000" fill="url(#paddyC)" />
+  <polygon points="468,708 800,680 800,1000 434,1000" fill="url(#rowsDiag2)" />
+
+  <!-- Curved irrigation canal cutting across the right-middle -->
+  <path
+    d="M820,250 C690,330 620,450 612,560 C604,670 670,820 620,1020"
+    fill="none"
+    stroke="#A99062"
+    stroke-width="48"
+    stroke-linecap="round"
+  />
+  <path
+    d="M820,250 C690,330 620,450 612,560 C604,670 670,820 620,1020"
+    fill="none"
+    stroke="url(#canalGrad)"
+    stroke-width="26"
+    stroke-linecap="round"
+  />
+  <path
+    d="M820,248 C688,328 618,448 610,558 C602,668 668,818 618,1018"
+    fill="none"
+    stroke="#D9F0E3"
+    stroke-opacity="0.35"
+    stroke-width="4"
+    stroke-dasharray="28 42"
+  />
+
+  <!-- Soft footpaths / bund highlight lines -->
+  <path d="M286,0 L154,1000" fill="none" stroke="#DFCFA8" stroke-opacity="0.45" stroke-width="3" />
+  <path d="M596,0 L427,1000" fill="none" stroke="#DFCFA8" stroke-opacity="0.45" stroke-width="3" />
+  <path d="M0,251 L800,158" fill="none" stroke="#DFCFA8" stroke-opacity="0.38" stroke-width="2.5" />
+  <path d="M0,508 L800,391" fill="none" stroke="#DFCFA8" stroke-opacity="0.38" stroke-width="2.5" />
+  <path d="M0,782 L800,674" fill="none" stroke="#DFCFA8" stroke-opacity="0.38" stroke-width="2.5" />
+
+  <!-- Small earthen farm hut roof along the bund -->
+  <g transform="translate(226,468) rotate(-8)">
+    <rect x="6" y="7" width="44" height="30" rx="3" fill="#102414" opacity="0.26" />
+    <rect x="0" y="0" width="44" height="30" rx="2.5" fill="#A65E3E" />
+    <line x1="0" y1="15" x2="44" y2="15" stroke="#7A3E24" stroke-width="2.5" />
+    <rect x="0" y="0" width="44" height="14" rx="2" fill="#BC724E" opacity="0.55" />
+  </g>
+
+  <!-- Coconut palm clusters along bunds and canal -->
+  <use href="#palm" transform="translate(556,192) scale(1.05) rotate(12)" />
+  <use href="#palm" transform="translate(598,162) scale(0.82) rotate(-28)" />
+  <use href="#palm" transform="translate(652,374) scale(1.1) rotate(35)" />
+  <use href="#palm" transform="translate(624,428) scale(0.88) rotate(-15)" />
+  <use href="#palm" transform="translate(184,744) scale(0.95) rotate(22)" />
+  <use href="#palm" transform="translate(228,772) scale(0.75) rotate(-42)" />
+  <use href="#palm" transform="translate(682,732) scale(1.12) rotate(18)" />
+  <use href="#palm" transform="translate(646,796) scale(0.86) rotate(-10)" />
+  <use href="#palm" transform="translate(468,690) scale(0.78) rotate(48)" />
+  <use href="#palm" transform="translate(70,264) scale(0.9) rotate(-24)" />
+
+  <!-- Subtle sunlit vignette -->
+  <rect width="800" height="1000" fill="url(#sunWash)" />
+</svg>
