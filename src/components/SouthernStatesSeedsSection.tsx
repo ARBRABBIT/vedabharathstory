@@ -1,11 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
-
-gsap.registerPlugin(useGSAP, ScrollTrigger);
+import { useEffect, useRef, useState } from "react";
 
 type SeedVariety = {
   id: string;
@@ -199,346 +194,388 @@ function SeedGlyph({ color }: { color: string }) {
   );
 }
 
+function StateImageStrip({ stateName }: { stateName: string }) {
+  const [page, setPage] = useState(0);
+
+  const cards = [
+    {
+      slot: "01",
+      bg: "bg-[#E6E2D3]",
+      accent: "#8F6523",
+      caption: `${stateName} · Field Visit`,
+    },
+    {
+      slot: "02",
+      bg: "bg-[#DCE3DA]",
+      accent: "#2C5E44",
+      caption: "Meeting Rural Farmers",
+    },
+    {
+      slot: "03",
+      bg: "bg-[#ECE4D4]",
+      accent: "#7A5219",
+      caption: "Desi Seed Exchange",
+    },
+    {
+      slot: "04",
+      bg: "bg-[#E0E4DC]",
+      accent: "#3D5B47",
+      caption: `${stateName} · Seed Saving`,
+    },
+    {
+      slot: "05",
+      bg: "bg-[#EAE0CE]",
+      accent: "#9B7131",
+      caption: "Local Paddy Varieties",
+    },
+    {
+      slot: "06",
+      bg: "bg-[#DFE4DE]",
+      accent: "#2C5E44",
+      caption: "Community Stories",
+    },
+  ];
+
+  const totalPages = 2;
+
+  return (
+    <div className="relative flex min-h-[140px] flex-1 items-stretch">
+      {/* Left Arrow Button */}
+      <button
+        type="button"
+        onClick={() => setPage((p) => Math.max(0, p - 1))}
+        disabled={page === 0}
+        aria-label={`Previous ${stateName} images`}
+        className="absolute left-2 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-black/[0.08] bg-white/95 text-[#083F2D] shadow-[0_6px_18px_rgba(0,0,0,0.12)] backdrop-blur-sm transition-all duration-200 hover:bg-[#083F2D] hover:text-white disabled:pointer-events-none disabled:opacity-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F9A51A]"
+      >
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M15 18l-6-6 6-6" />
+        </svg>
+      </button>
+
+      {/* Overflow Mask + Sliding Track */}
+      <div className="h-full w-full overflow-hidden">
+        <div
+          className="flex h-full w-[200%] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none"
+          style={{ transform: `translate3d(-${page * 50}%, 0, 0)` }}
+        >
+          {[cards.slice(0, 3), cards.slice(3, 6)].map((group, groupIdx) => (
+            <div
+              key={groupIdx}
+              className="grid h-full w-1/2 shrink-0 grid-cols-1 gap-3.5 sm:grid-cols-3"
+            >
+              {group.map((card, cardIdx) => (
+                <figure
+                  key={`${stateName}-${card.slot}`}
+                  style={{ animationDelay: `${90 + cardIdx * 75}ms` }}
+                  className="animate-slide-up flex min-h-0 flex-col overflow-hidden rounded-[20px] border border-black/[0.06] bg-white p-2 shadow-[0_4px_20px_rgba(0,0,0,0.04)]"
+                >
+                  <div
+                    className={`relative flex min-h-[84px] flex-1 flex-col items-center justify-center rounded-[14px] ${card.bg}`}
+                  >
+                    <svg
+                      width="28"
+                      height="28"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke={card.accent}
+                      strokeWidth="1.4"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="opacity-70"
+                      aria-hidden="true"
+                    >
+                      <rect x="3" y="4" width="18" height="16" rx="3" />
+                      <circle cx="8.5" cy="9.5" r="1.5" />
+                      <path d="M21 15l-4.5-4.5L7 20" />
+                    </svg>
+                    <span className="mt-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#3E4A3C]/75">
+                      Image {card.slot}
+                    </span>
+                  </div>
+                  <figcaption className="truncate px-2 pb-0.5 pt-2 text-[12px] font-semibold text-[#171D15]">
+                    {card.caption}
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Right Arrow Button */}
+      <button
+        type="button"
+        onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}
+        disabled={page === totalPages - 1}
+        aria-label={`View more ${stateName} images`}
+        className="absolute right-2 top-1/2 z-10 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-black/[0.08] bg-white/95 text-[#083F2D] shadow-[0_6px_18px_rgba(0,0,0,0.12)] backdrop-blur-sm transition-all duration-200 hover:bg-[#083F2D] hover:text-white disabled:pointer-events-none disabled:opacity-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F9A51A]"
+      >
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2.2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M9 18l6-6-6-6" />
+        </svg>
+      </button>
+    </div>
+  );
+}
+
 export function SouthernStatesSeedsSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const detailCardRef = useRef<HTMLDivElement>(null);
+  const progressBarRef = useRef<HTMLDivElement>(null);
 
   const [activeStateId, setActiveStateId] = useState<StateId>("ap");
-
-  const activeIndex = STATE_STOPS.findIndex((s) => s.id === activeStateId);
-  const activeState = STATE_STOPS[activeIndex] ?? STATE_STOPS[0];
-  const stateSeeds = SEED_COLLECTION.filter(
+  const activeState =
+    STATE_STOPS.find((s) => s.id === activeStateId) ?? STATE_STOPS[0];
+  const seedsForState = SEED_COLLECTION.filter(
     (seed) => seed.stateId === activeState.id
   );
 
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
+  useEffect(() => {
+    let rafId = 0;
 
-      mm.add("(prefers-reduced-motion: no-preference)", () => {
-        gsap.from("[data-seeds-intro]", {
-          y: 24,
-          opacity: 0,
-          duration: 0.75,
-          stagger: 0.1,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: "[data-seeds-header]",
-            start: "top 82%",
-            once: true,
-          },
-        });
+    const updateFromScroll = () => {
+      rafId = 0;
+      const el = sectionRef.current;
+      if (!el || window.innerWidth < 1024) return;
 
-        gsap.from("[data-seeds-explorer]", {
-          y: 28,
-          opacity: 0,
-          duration: 0.8,
-          ease: "power3.out",
-          scrollTrigger: {
-            trigger: "[data-seeds-explorer]",
-            start: "top 82%",
-            once: true,
-          },
-        });
-      });
-    },
-    { scope: sectionRef }
-  );
+      const stickyTop = 74;
+      const rect = el.getBoundingClientRect();
+      const scrollable = Math.max(
+        1,
+        el.offsetHeight - (window.innerHeight - stickyTop)
+      );
+      const scrolled = Math.min(scrollable, Math.max(0, stickyTop - rect.top));
+      const progress = scrolled / scrollable;
+      const total = STATE_STOPS.length;
+
+      if (progressBarRef.current) {
+        progressBarRef.current.style.width = `${progress * 100}%`;
+      }
+
+      const nextIdx = Math.min(total - 1, Math.floor(progress * total));
+      const nextId = STATE_STOPS[nextIdx].id;
+      setActiveStateId((prev) => (prev === nextId ? prev : nextId));
+    };
+
+    const onScroll = () => {
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(updateFromScroll);
+      }
+    };
+
+    updateFromScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
 
   function selectState(nextId: StateId) {
-    if (nextId === activeStateId) return;
+    const nextIdx = STATE_STOPS.findIndex((s) => s.id === nextId);
     setActiveStateId(nextId);
 
+    const el = sectionRef.current;
     if (
+      el &&
+      nextIdx >= 0 &&
       typeof window !== "undefined" &&
-      !window.matchMedia("(prefers-reduced-motion: reduce)").matches &&
-      detailCardRef.current
+      window.innerWidth >= 1024
     ) {
-      gsap.fromTo(
-        detailCardRef.current,
-        { opacity: 0.25, y: 12 },
-        { opacity: 1, y: 0, duration: 0.42, ease: "power2.out" }
-      );
+      const top = el.getBoundingClientRect().top + window.scrollY - 74;
+      const scrollable = el.offsetHeight - (window.innerHeight - 74);
+      const step = 1 / STATE_STOPS.length;
+      window.scrollTo({
+        top: top + Math.max(0, scrollable) * (nextIdx * step + step * 0.45),
+        behavior: "smooth",
+      });
     }
-  }
-
-  function stepState(direction: -1 | 1) {
-    const nextIdx =
-      (activeIndex + direction + STATE_STOPS.length) % STATE_STOPS.length;
-    selectState(STATE_STOPS[nextIdx].id);
   }
 
   return (
     <section
       ref={sectionRef}
       aria-labelledby="southern-seeds-heading"
-      className="w-full border-t border-black/[0.05] bg-[#F7F5EE]"
+      className="relative w-full border-t border-black/[0.05] bg-[#F7F5EE] lg:h-[420vh]"
     >
-      {/* Part 1: Narrative Transition Band */}
-      <div
-        data-seeds-header
-        className="mx-auto max-w-[1320px] px-6 pb-12 pt-20 sm:px-10 sm:pt-24 lg:px-16 lg:pt-28"
-      >
-        <div className="mx-auto flex max-w-[780px] flex-col items-center text-center">
-          <p
-            data-seeds-intro
-            className="text-[12px] font-semibold uppercase tracking-[0.18em] text-[#8F6523]"
-          >
-            Beyond The First Workshop
-          </p>
-
-          <h2
-            id="southern-seeds-heading"
-            data-seeds-intro
-            className="mt-3 font-serif italic font-normal leading-[1.08] tracking-[-0.015em] text-[#083F2D] text-[clamp(2.1rem,4.4vw,3.5rem)]"
-          >
-            We Didn&apos;t Stop Here.
-          </h2>
-
-          <p
-            data-seeds-intro
-            className="mt-6 text-[16px] sm:text-[17px] leading-[1.75] text-[#2D3530]"
-          >
-            After this workshop, we travelled across the southern states in
-            search of authentic desi seeds — meeting rural farmers, learning
-            from their wisdom, and collecting native varieties straight from the
-            communities that kept them alive.
-          </p>
-
-          <div
-            data-seeds-intro
-            className="mt-8 flex flex-wrap items-center justify-center gap-3 sm:gap-4"
-          >
-            <span className="rounded-full border border-black/[0.06] bg-white px-4 py-2 text-[13px] font-semibold text-[#083F2D] shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
-              5 Southern States
-            </span>
-            <span className="rounded-full border border-black/[0.06] bg-white px-4 py-2 text-[13px] font-semibold text-[#7A5219] shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
-              Desi Seed Collection
-            </span>
-            <span className="rounded-full border border-black/[0.06] bg-white px-4 py-2 text-[13px] font-semibold text-[#083F2D] shadow-[0_2px_12px_rgba(0,0,0,0.03)]">
-              Direct From Rural Farmers
-            </span>
-          </div>
-        </div>
-      </div>
-
-      {/* Part 2: Interactive Southern States Journey Map & Detail Card */}
-      <div
-        data-seeds-explorer
-        className="mx-auto max-w-[1320px] px-6 pb-16 sm:px-10 lg:px-16 lg:pb-20"
-      >
-        {/* State selector pills */}
+      <div className="flex w-full flex-col justify-center px-6 py-12 sm:px-10 lg:sticky lg:top-[74px] lg:h-[calc(100vh-74px)] lg:overflow-hidden lg:px-12 lg:py-6 xl:px-16">
+      <div className="mx-auto flex w-full max-w-[1360px] flex-col gap-5 lg:h-full lg:max-h-[680px] lg:justify-between">
+        {/* Compact Header Row */}
         <div
-          role="group"
-          aria-label="Select a southern state"
-          className="mb-6 flex flex-wrap items-center justify-center gap-2 sm:gap-2.5"
+          data-seeds-header
+          className="flex flex-col justify-between gap-2 lg:flex-row lg:items-end"
         >
-          {STATE_STOPS.map((state) => {
-            const isSelected = state.id === activeStateId;
-            return (
-              <button
-                key={state.id}
-                type="button"
-                aria-pressed={isSelected}
-                onClick={() => selectState(state.id)}
-                className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-[13px] font-semibold transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F9A51A] ${
-                  isSelected
-                    ? "bg-[#083F2D] text-white shadow-[0_6px_18px_rgba(8,63,45,0.22)]"
-                    : "border border-black/[0.08] bg-white text-[#2D3530] hover:border-[#C49746] hover:text-[#083F2D]"
-                }`}
-              >
-                <span
-                  className={`text-[11px] tabular-nums ${
-                    isSelected ? "text-[#E6C98C]" : "text-[#8F6523]"
+          <div>
+            <p
+              data-seeds-intro
+              className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8F6523]"
+            >
+              Beyond The First Workshop · 5 Southern States
+            </p>
+            <h2
+              id="southern-seeds-heading"
+              data-seeds-intro
+              className="mt-1 font-serif italic font-normal leading-[1.06] tracking-[-0.015em] text-[#083F2D] text-[clamp(1.9rem,3.2vw,2.75rem)]"
+            >
+              We Didn&apos;t Stop Here.
+            </h2>
+          </div>
+
+          <p
+            data-seeds-intro
+            className="max-w-[500px] text-[14px] sm:text-[14.5px] leading-[1.55] text-[#2D3530] lg:text-right"
+          >
+            After this workshop, we travelled across the southern states to
+            collect authentic desi seeds straight from rural farmers.
+          </p>
+        </div>
+
+        {/* Single-Viewport Explorer: States Rail (Left) + Map (Center) + Story Card (Right) */}
+        <div
+          data-seeds-explorer
+          className="grid min-h-0 flex-1 grid-cols-1 items-stretch gap-4 lg:grid-cols-12 lg:gap-5"
+        >
+          {/* Left Side: Vertical State Selector Rail */}
+          <div
+            role="group"
+            aria-label="Select a southern state"
+            className="flex flex-row flex-wrap gap-2 lg:col-span-4 lg:flex-col lg:justify-between lg:gap-2.5 xl:col-span-3"
+          >
+            {STATE_STOPS.map((state) => {
+              const isSelected = state.id === activeStateId;
+              return (
+                <button
+                  key={state.id}
+                  type="button"
+                  aria-pressed={isSelected}
+                  onClick={() => selectState(state.id)}
+                  className={`flex flex-1 items-center gap-3 rounded-[16px] border px-3.5 py-2.5 text-left transition-all duration-200 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F9A51A] lg:flex-1 lg:px-4 ${
+                    isSelected
+                      ? "border-[#083F2D] bg-[#083F2D] text-white shadow-[0_6px_18px_rgba(8,63,45,0.2)]"
+                      : "border-black/[0.07] bg-white text-[#2D3530] hover:border-[#C49746] hover:text-[#083F2D]"
                   }`}
                 >
-                  {state.stop}
-                </span>
-                <span>{state.name}</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Map + Story Card */}
-        <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-12 lg:gap-8">
-          {/* Interactive SVG Map */}
-          <div className="flex flex-col justify-between rounded-[28px] border border-black/[0.06] bg-white p-5 shadow-[0_4px_24px_rgba(0,0,0,0.04)] sm:p-7 lg:col-span-5">
-            <div className="flex items-center justify-between gap-3">
-              <div>
-                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-[#8F6523]">
-                  Interactive Route Map
-                </p>
-                <p className="mt-1 text-[13px] text-[#6E7B6A]">
-                  Click a state to explore the seed journey
-                </p>
-              </div>
-              <span className="shrink-0 rounded-full bg-[#F7F5EE] px-3 py-1 text-[11px] font-semibold text-[#083F2D] tabular-nums">
-                Stop {activeState.stop} / 05
-              </span>
-            </div>
-
-            <div className="relative my-4 flex flex-1 items-center justify-center">
-              <svg
-                viewBox="40 40 320 380"
-                className="h-auto w-full max-w-[360px]"
-                role="img"
-                aria-label="Interactive stylized map of southern Indian states: Telangana, Andhra Pradesh, Karnataka, Tamil Nadu, and Kerala"
-              >
-                {/* Soft coastal backdrop circle */}
-                <circle cx="195" cy="230" r="168" fill="#F7F5EE" />
-
-                {/* Connecting dashed route */}
-                <path
-                  d="M256,184 Q230,146 196,120 Q156,158 132,208 Q166,268 208,312 Q174,330 142,336"
-                  fill="none"
-                  stroke="#C49746"
-                  strokeWidth="2"
-                  strokeDasharray="5 5"
-                  opacity="0.65"
-                />
-
-                {/* State polygons */}
-                {STATE_STOPS.map((state) => {
-                  const isActive = state.id === activeStateId;
-                  return (
-                    <g
-                      key={state.id}
-                      onClick={() => selectState(state.id)}
-                      onKeyDown={(e) => {
-                        if (e.key === "Enter" || e.key === " ") {
-                          e.preventDefault();
-                          selectState(state.id);
-                        }
-                      }}
-                      role="button"
-                      tabIndex={0}
-                      aria-label={`View ${state.name} seed collection story`}
-                      aria-pressed={isActive}
-                      className="cursor-pointer focus:outline-none"
+                  <span
+                    className={`shrink-0 text-[11px] font-semibold tabular-nums ${
+                      isSelected ? "text-[#F9D38A]" : "text-[#8F6523]"
+                    }`}
+                  >
+                    {state.stop}
+                  </span>
+                  <div className="min-w-0">
+                    <span className="block truncate text-[13.5px] font-semibold leading-tight">
+                      {state.name}
+                    </span>
+                    <span
+                      className={`hidden truncate text-[10.5px] lg:block ${
+                        isSelected ? "text-white/75" : "text-[#6E7B6A]"
+                      }`}
                     >
-                      <path
-                        d={state.path}
-                        fill={isActive ? "#083F2D" : "#E5E2D4"}
-                        stroke="#FFFFFF"
-                        strokeWidth={isActive ? "3" : "2.2"}
-                        className="transition-colors duration-300 hover:fill-[#2B6448]"
-                      />
-                      <circle
-                        cx={state.marker.x}
-                        cy={state.marker.y}
-                        r={isActive ? 7 : 5}
-                        fill={isActive ? "#F9A51A" : "#FFFFFF"}
-                        stroke={isActive ? "#FFFFFF" : "#083F2D"}
-                        strokeWidth="2"
-                        className="transition-all duration-300"
-                      />
-                      <text
-                        x={state.labelPos.x}
-                        y={state.labelPos.y}
-                        textAnchor="middle"
-                        fontSize="10.5"
-                        fontWeight="600"
-                        fill={isActive ? "#FFFFFF" : "#2D3530"}
-                        className="pointer-events-none select-none transition-colors duration-300"
-                        style={{ fontFamily: "var(--font-figtree), sans-serif" }}
-                      >
-                        {state.id.toUpperCase()}
-                      </text>
-                    </g>
-                  );
-                })}
-              </svg>
-            </div>
-
-            <div className="flex items-center justify-between border-t border-black/[0.06] pt-4 text-[12px] text-[#6E7B6A]">
-              <span>Stylized journey map</span>
-              <span className="font-semibold text-[#083F2D]">
-                Origin: Tadepalligudem
-              </span>
-            </div>
+                      {state.regionLabel}
+                    </span>
+                  </div>
+                </button>
+              );
+            })}
           </div>
 
-          {/* Active State Detail Card */}
-          <div
-            ref={detailCardRef}
-            className="flex flex-col justify-between rounded-[28px] border border-black/[0.06] bg-white p-6 shadow-[0_4px_24px_rgba(0,0,0,0.04)] sm:p-9 lg:col-span-7"
-          >
-            <div>
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <span className="inline-flex items-center gap-2 rounded-full bg-[#FEF3E2] px-3.5 py-1 text-[11.5px] font-semibold uppercase tracking-[0.12em] text-[#8F4E00]">
+          {/* Right Column: Staggered Down-to-Up Animated Story Card + Image Cards */}
+          <div className="flex min-h-[460px] flex-col gap-3.5 lg:col-span-8 lg:min-h-0 xl:col-span-9">
+            {/* State Story Card */}
+            <div
+              key={activeState.id}
+              className="animate-slide-up flex min-h-0 flex-[1.5] flex-col justify-center rounded-[24px] border border-black/[0.06] bg-white p-5 shadow-[0_4px_24px_rgba(0,0,0,0.04)] sm:p-6 lg:px-8 lg:py-5"
+            >
+              <div>
+                <span className="inline-flex items-center gap-2 rounded-full bg-[#FEF3E2] px-3 py-0.5 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-[#8F4E00]">
                   <span>Stop {activeState.stop}</span>
                   <span aria-hidden="true">·</span>
                   <span>{activeState.regionLabel}</span>
                 </span>
-              </div>
 
-              <h3 className="mt-5 font-serif italic font-normal leading-[1.12] text-[#083F2D] text-[clamp(1.8rem,3vw,2.6rem)]">
-                {activeState.name}
-              </h3>
+                <h3 className="mt-2 font-serif italic font-normal leading-[1.08] text-[#083F2D] text-[clamp(1.6rem,2.4vw,2.15rem)]">
+                  {activeState.name}
+                </h3>
 
-              <p className="mt-2 text-[16px] font-semibold text-[#7A5219]">
-                {activeState.headline}
-              </p>
-
-              <p className="mt-4 max-w-[600px] text-[15.5px] leading-[1.75] text-[#2D3530]">
-                {activeState.story}
-              </p>
-
-              <blockquote className="mt-6 rounded-[18px] border-l-[3px] border-[#C49746] bg-[#F7F5EE] px-5 py-4 text-[14.5px] leading-[1.65] text-[#3E4A3C]">
-                “{activeState.farmerInsight}”
-              </blockquote>
-
-              {/* Seeds associated with this state */}
-              <div className="mt-7">
-                <p className="mb-3 text-[11.5px] font-semibold uppercase tracking-[0.14em] text-[#6E7B6A]">
-                  Desi Seeds Highlighted Here
+                <p className="mt-0.5 text-[13.5px] font-semibold text-[#7A5219]">
+                  {activeState.headline}
                 </p>
-                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  {stateSeeds.map((seed) => (
+
+                <p className="mt-2 max-w-[700px] text-[13.5px] leading-[1.58] text-[#2D3530]">
+                  {activeState.story}
+                </p>
+
+                <blockquote className="mt-2.5 max-w-[700px] rounded-[12px] border-l-[3px] border-[#C49746] bg-[#F7F5EE] px-3.5 py-2 text-[12.5px] leading-[1.5] text-[#3E4A3C]">
+                  “{activeState.farmerInsight}”
+                </blockquote>
+
+                <div className="mt-3 flex flex-wrap items-center gap-2">
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-[#6E7B6A]">
+                    Seeds:
+                  </span>
+                  {seedsForState.map((seed) => (
                     <div
                       key={seed.id}
-                      className="flex items-start gap-3 rounded-[16px] border border-black/[0.06] bg-[#FAF9F5] p-3.5"
+                      className="inline-flex items-center gap-2 rounded-full border border-black/[0.06] bg-[#FAF9F5] py-1 pl-1.5 pr-3"
                     >
-                      <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-white shadow-[0_2px_8px_rgba(0,0,0,0.04)]">
+                      <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-white shadow-[0_1px_4px_rgba(0,0,0,0.05)]">
                         <SeedGlyph color={seed.accent} />
                       </span>
-                      <div>
-                        <p className="text-[14px] font-semibold text-[#171D15]">
-                          {seed.name}
-                        </p>
-                        <p className="text-[12px] text-[#6E7B6A]">
-                          {seed.type}
-                        </p>
-                      </div>
+                      <span className="text-[12px] font-semibold text-[#171D15]">
+                        {seed.name}
+                      </span>
+                      <span className="hidden text-[11px] text-[#6E7B6A] sm:inline">
+                        · {seed.type}
+                      </span>
                     </div>
                   ))}
                 </div>
               </div>
             </div>
 
-            {/* Stepper Controls */}
-            <div className="mt-8 flex items-center justify-between border-t border-black/[0.06] pt-5">
-              <button
-                type="button"
-                onClick={() => stepState(-1)}
-                className="inline-flex items-center gap-2 rounded-full border border-black/[0.1] bg-white px-4 py-2 text-[13px] font-semibold text-[#171D15] transition-colors hover:border-[#083F2D] hover:bg-[#F7F5EE] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F9A51A]"
-              >
-                <span aria-hidden="true">←</span>
-                <span>Previous State</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => stepState(1)}
-                className="inline-flex items-center gap-2 rounded-full bg-[#F9A51A] px-5 py-2 text-[13px] font-semibold text-[#1A1C1D] transition-colors hover:bg-[#E6960F] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F9A51A]"
-              >
-                <span>Next State</span>
-                <span aria-hidden="true">→</span>
-              </button>
-            </div>
+            {/* 3 Image Cards Below State Story with Arrow Navigation & Staggered Slide-Up */}
+            <StateImageStrip
+              key={`images-${activeState.id}`}
+              stateName={activeState.name}
+            />
           </div>
         </div>
+      </div>
+
+      {/* Bottom Scroll Progress Hairline (desktop) */}
+      <div
+        aria-hidden="true"
+        className="hidden lg:block lg:absolute lg:inset-x-0 lg:bottom-0 lg:h-[3px] lg:bg-black/[0.06]"
+      >
+        <div
+          ref={progressBarRef}
+          className="h-full bg-[#083F2D]"
+          style={{ width: "0%" }}
+        />
+      </div>
       </div>
     </section>
   );

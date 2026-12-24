@@ -29,7 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${figtree.variable} ${playfairDisplay.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col font-sans bg-[#F7F5EE] text-[#1A1C1D] overflow-x-hidden">
+      <body className="min-h-full flex flex-col font-sans bg-[#F7F5EE] text-[#1A1C1D] overflow-x-clip">
         <SmoothScroll />
         {children}
       </body>
